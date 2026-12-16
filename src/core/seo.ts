@@ -282,6 +282,15 @@ export function pageForPath(pathname: string): SeoPage {
   return SEO_PAGES.find((p) => p.path === path) ?? SEO_PAGES[0];
 }
 
+/** עמוד "לא נמצא": כותרת משלו, ובלי הוספה לאינדקס */
+export const NOT_FOUND_PAGE: SeoPage = {
+  path: '/404',
+  title: { he: 'הדף לא נמצא | מה כתוב בכוכבים', en: 'Page not found | What the stars say' },
+  description: { he: 'הכתובת שביקשת לא קיימת. אפשר לחזור לדף הבית או לעיין בשאר הכלים.', en: 'The address you asked for does not exist. Go back home or browse the other tools.' },
+  crumb: { he: 'הדף לא נמצא', en: 'Page not found' },
+  priority: '0',
+};
+
 export function isIndexableOrigin(origin: string): boolean {
   try {
     const u = new URL(origin);
@@ -464,7 +473,7 @@ function urlIsEnglish(): boolean {
 }
 
 /** מעדכן את ראש המסמך אחרי מעבר מסך או החלפת שפה. גוגל רואה את זה אחרי הרינדור. */
-export function applyDocumentSeo(page: SeoPage, lang: Lang): void {
+export function applyDocumentSeo(page: SeoPage, lang: Lang, noindex = false): void {
   const origin = browserOrigin();
   const indexLang: Lang = urlIsEnglish() ? 'en' : 'he';
   const view = describeSeo(page, lang, origin);
@@ -481,7 +490,10 @@ export function applyDocumentSeo(page: SeoPage, lang: Lang): void {
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', view.title);
   upsertMeta('name', 'twitter:description', view.description);
-  if (origin) {
+  if (noindex) {
+    document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    document.head.querySelector('meta[property="og:url"]')?.remove();
+  } else if (origin) {
     upsertMeta('property', 'og:url', indexed.canonical);
     upsertMeta('property', 'og:image', indexed.ogImage);
     upsertMeta('name', 'twitter:image', indexed.ogImage);
@@ -491,8 +503,16 @@ export function applyDocumentSeo(page: SeoPage, lang: Lang): void {
     upsertLink('alternate', indexed.heUrl, { hreflang: 'x-default' });
   }
   const robots = document.querySelector('meta[name="robots"]');
-  if (!robots || !/noindex/i.test(robots.getAttribute('content') || '')) {
+  if (noindex) {
+    upsertMeta('name', 'robots', 'noindex, follow');
+    document.querySelector('meta[name="robots"]')?.setAttribute('data-seo-nf', '1');
+    document.getElementById('seo-jsonld')?.remove();
+    return;
+  }
+  // noindex שהוספנו בעצמנו לעמוד "לא נמצא" מתבטל במעבר לעמוד רגיל. noindex של תצוגה מקדימה נשאר.
+  if (!robots || !/noindex/i.test(robots.getAttribute('content') || '') || robots.hasAttribute('data-seo-nf')) {
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    document.querySelector('meta[name="robots"]')?.removeAttribute('data-seo-nf');
   }
   let ld = document.getElementById('seo-jsonld');
   if (!ld) {

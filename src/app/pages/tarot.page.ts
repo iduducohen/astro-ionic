@@ -83,7 +83,7 @@ const DAILY_KEY = 'astro.tarot.daily';
             <span class="inner" aria-hidden="true">
               <span class="face back">✦</span>
               <span class="face front">
-                <img class="card-art" [src]="art(daily.n)" alt="" />
+                <img class="card-art" [src]="art(daily.n)" alt="" loading="lazy" decoding="async" />
                 <span class="plate">{{ txt(daily.name) }}</span>
               </span>
             </span>
@@ -166,7 +166,7 @@ const DAILY_KEY = 'astro.tarot.daily';
                     <span class="inner">
                       <span class="face back">✦</span>
                       <span class="face front">
-                        <img class="card-art" [class.upsidedown]="card.reversed" [src]="art(card.card.n)" alt="" />
+                        <img class="card-art" [class.upsidedown]="card.reversed" [src]="art(card.card.n)" alt="" decoding="async" />
                         @if (card.reversed) { <span class="rev-badge">{{ isHe ? 'הפוך' : 'Reversed' }} </span> }
                         <span class="plate">{{ txt(card.card.name) }}</span>
                       </span>
@@ -280,7 +280,7 @@ const DAILY_KEY = 'astro.tarot.daily';
               <button type="button" class="tcard lib-card" [class.open]="library === card.n" (click)="library = library === card.n ? -1 : card.n" [attr.aria-pressed]="library === card.n" [attr.aria-label]="txt(card.name)">
                 <span class="inner">
                   <span class="face pic">
-                    <img class="card-art" [src]="art(card.n)" alt="" />
+                    <img class="card-art" [src]="art(card.n)" alt="" loading="lazy" decoding="async" />
                     <span class="plate">{{ txt(card.name) }}</span>
                   </span>
                   <span class="face mean">
@@ -363,7 +363,7 @@ export class TarotPage implements OnDestroy {
   }
 
   art(n: number): string {
-    return `assets/tarot/${n}.jpg`;
+    return `assets/tarot/${n}.webp`;
   }
 
   setTab(tab: SanctuaryTab): void {

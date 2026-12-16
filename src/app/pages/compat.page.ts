@@ -53,19 +53,19 @@ type PairTab = 'map' | 'ways' | 'cast' | 'rite';
               <div class="pair-person">
                 <h3>{{ lang.text().you }}</h3>
                 <ion-input mode="md" [label]="lang.text().name" labelPlacement="stacked" fill="outline" [value]="aName" (ionInput)="aName = $any($event).detail.value ?? ''"></ion-input>
-                <app-when kind="date" [label]="lang.text().birthDate" [value]="aBirth" (valueChange)="aBirth = $event"></app-when>
+                <app-when kind="date" [label]="lang.text().birthDate" [value]="aBirth" (valueChange)="aBirth = $event; error = ''"></app-when>
               </div>
               <div class="pair-person">
                 <h3>{{ lang.text().partner }}</h3>
                 <ion-input mode="md" [label]="lang.text().name" labelPlacement="stacked" fill="outline" [value]="bName" (ionInput)="bName = $any($event).detail.value ?? ''"></ion-input>
-                <app-when kind="date" [label]="lang.text().birthDate" [value]="bBirth" (valueChange)="bBirth = $event"></app-when>
+                <app-when kind="date" [label]="lang.text().birthDate" [value]="bBirth" (valueChange)="bBirth = $event; error = ''"></app-when>
               </div>
             </div>
             <button type="button" class="sample-link" (click)="deep = !deep">{{ deep ? (isHe ? 'הסתרת שעה ומקום' : 'Hide time and place') : (isHe ? 'יש שעה ומקום? זה פותח את הסינסטרי המלא' : 'Have a time and a place? That opens the full synastry') }}</button>
             @if (deep) {
               <div class="pair-who">
                 <div class="pair-person">
-                  <app-when kind="time" [label]="lang.text().birthTime" [value]="aTime" [disabled]="!aTimeKnown" (valueChange)="aTime = $event"></app-when>
+                  <app-when kind="time" [label]="lang.text().birthTime" [value]="aTime" [disabled]="!aTimeKnown" (valueChange)="aTime = $event; error = ''"></app-when>
                   <ion-checkbox [checked]="!aTimeKnown" (ionChange)="aTimeKnown = !$any($event).detail.checked" labelPlacement="end">{{ lang.text().timeUnknown }}</ion-checkbox>
                   <label class="native-field"><span>{{ lang.text().country }}</span>
                     <select [value]="aCc" (change)="onCountry('a', $event)">
@@ -80,7 +80,7 @@ type PairTab = 'map' | 'ways' | 'cast' | 'rite';
                   </label>
                 </div>
                 <div class="pair-person">
-                  <app-when kind="time" [label]="lang.text().birthTime" [value]="bTime" [disabled]="!bTimeKnown" (valueChange)="bTime = $event"></app-when>
+                  <app-when kind="time" [label]="lang.text().birthTime" [value]="bTime" [disabled]="!bTimeKnown" (valueChange)="bTime = $event; error = ''"></app-when>
                   <ion-checkbox [checked]="!bTimeKnown" (ionChange)="bTimeKnown = !$any($event).detail.checked" labelPlacement="end">{{ lang.text().timeUnknown }}</ion-checkbox>
                   <label class="native-field"><span>{{ lang.text().country }}</span>
                     <select [value]="bCc" (change)="onCountry('b', $event)">
@@ -195,7 +195,7 @@ type PairTab = 'map' | 'ways' | 'cast' | 'rite';
                       <span class="inner">
                         <span class="face back">✦</span>
                         <span class="face front">
-                          <img class="card-art" [src]="art(card.n)" alt="" />
+                          <img class="card-art" [src]="art(card.n)" alt="" decoding="async" />
                           <span class="plate">{{ txt(arcana(card.n).name) }}</span>
                         </span>
                       </span>
@@ -249,7 +249,7 @@ export class CompatPage {
   txt(value: { he: string; en: string }): string { return value[this.lang.lang()]; }
   countryName(cc: string): string { return countryLabel(cc, this.lang.lang()); }
   cities(cc: string) { return PLACES.filter((p) => p.cc === cc); }
-  art(n: number): string { return `assets/tarot/${n}.jpg`; }
+  art(n: number): string { return `assets/tarot/${n}.webp`; }
   arcana(n: number) { return MAJOR_ARCANA[n]; }
   story(r: PairReading): PairBit[] { return [r.gift, r.challenge, r.crossroads]; }
 

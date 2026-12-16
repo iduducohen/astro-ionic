@@ -46,8 +46,8 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
             </ul>
           </div>
           <form (submit)="submit($event)" class="form-card s-form">
-            <ion-input mode="md" [label]="lang.text().name" labelPlacement="stacked" fill="outline" [value]="name" (ionInput)="name = $any($event).detail.value ?? ''"></ion-input>
-            <app-when kind="date" [label]="lang.text().birthDate" [value]="birth" [max]="today" (valueChange)="birth = $event"></app-when>
+            <ion-input mode="md" [label]="lang.text().name" labelPlacement="stacked" fill="outline" [value]="name" (ionInput)="name = $any($event).detail.value ?? ''; error = ''"></ion-input>
+            <app-when kind="date" [label]="lang.text().birthDate" [value]="birth" [max]="today" (valueChange)="birth = $event; error = ''"></app-when>
             <ion-checkbox [checked]="sunset" (ionChange)="sunset = !!$any($event).detail.checked" labelPlacement="end">{{ lang.text().afterSunset }}</ion-checkbox>
             @if (error && tab === 'tree') { <p role="alert" class="err">{{ error }}</p> }
             <ion-button type="submit" expand="block" class="btn-main">{{ isHe ? 'מצא את מקומי בעץ' : 'Find my place on the tree' }}</ion-button>
@@ -68,14 +68,14 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
             <div class="pair-who">
               <div class="pair-person">
                 <h3>{{ isHe ? 'אדם ראשון' : 'First person' }}</h3>
-                <ion-input mode="md" [label]="isHe ? 'שם בעברית' : 'Name in Hebrew'" labelPlacement="stacked" fill="outline" [value]="aName" (ionInput)="aName = $any($event).detail.value ?? ''"></ion-input>
-                <app-when kind="date" [label]="lang.text().birthDate" [value]="aBirth" [max]="today" (valueChange)="aBirth = $event"></app-when>
+                <ion-input mode="md" [label]="isHe ? 'שם בעברית' : 'Name in Hebrew'" labelPlacement="stacked" fill="outline" [value]="aName" (ionInput)="aName = $any($event).detail.value ?? ''; error = ''"></ion-input>
+                <app-when kind="date" [label]="lang.text().birthDate" [value]="aBirth" [max]="today" (valueChange)="aBirth = $event; error = ''"></app-when>
                 <ion-checkbox [checked]="aSunset" (ionChange)="aSunset = !!$any($event).detail.checked" labelPlacement="end">{{ lang.text().afterSunset }}</ion-checkbox>
               </div>
               <div class="pair-person">
                 <h3>{{ isHe ? 'אדם שני' : 'Second person' }}</h3>
-                <ion-input mode="md" [label]="isHe ? 'שם בעברית' : 'Name in Hebrew'" labelPlacement="stacked" fill="outline" [value]="bName" (ionInput)="bName = $any($event).detail.value ?? ''"></ion-input>
-                <app-when kind="date" [label]="lang.text().birthDate" [value]="bBirth" [max]="today" (valueChange)="bBirth = $event"></app-when>
+                <ion-input mode="md" [label]="isHe ? 'שם בעברית' : 'Name in Hebrew'" labelPlacement="stacked" fill="outline" [value]="bName" (ionInput)="bName = $any($event).detail.value ?? ''; error = ''"></ion-input>
+                <app-when kind="date" [label]="lang.text().birthDate" [value]="bBirth" [max]="today" (valueChange)="bBirth = $event; error = ''"></app-when>
                 <ion-checkbox [checked]="bSunset" (ionChange)="bSunset = !!$any($event).detail.checked" labelPlacement="end">{{ lang.text().afterSunset }}</ion-checkbox>
               </div>
             </div>

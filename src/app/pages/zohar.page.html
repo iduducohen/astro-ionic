@@ -77,7 +77,7 @@
         </div>
       }
 
-      @if (choices.unavailableNote) {
+      @if (choices.unavailableNote && errorCode !== 'camera-missing') {
         <p class="zohar-note">{{ issue('camera-missing') }}</p>
       }
       @if (errorCode) {
