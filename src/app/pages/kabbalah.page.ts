@@ -34,7 +34,7 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
         </nav>
 
         @if (tab === 'tree') {
-          <header class="s-hero">
+          <div class="s-hero">
             <div class="sky" aria-hidden="true">
               @for (i of stars; track i) { <span class="star" [style.--n]="i"></span> }
             </div>
@@ -44,7 +44,7 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
             <ul class="pintro-facts">
               @for (fact of page.facts; track fact.en) { <li>{{ fact[lang.lang()] }}</li> }
             </ul>
-          </header>
+          </div>
           <form (submit)="submit($event)" class="form-card s-form">
             <ion-input mode="md" [label]="lang.text().name" labelPlacement="stacked" fill="outline" [value]="name" (ionInput)="name = $any($event).detail.value ?? ''"></ion-input>
             <app-when kind="date" [label]="lang.text().birthDate" [value]="birth" [max]="today" (valueChange)="birth = $event"></app-when>
@@ -56,14 +56,14 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
         }
 
         @if (tab === 'pair') {
-          <header class="s-hero">
+          <div class="s-hero">
             <div class="sky" aria-hidden="true">
               @for (i of stars; track i) { <span class="star" [style.--n]="i"></span> }
             </div>
             <p class="s-kicker">✦ {{ isHe ? 'מפת הנשמות הזוגית' : 'The couple’s soul map' }}</p>
             <h1>{{ isHe ? 'שתי ספירות, עץ אחד' : 'Two sephirot, one tree' }}</h1>
             <p class="s-lead">{{ isHe ? 'שמות ותאריכי לידה נפתחים לספירות, לאות ראשונה ולחודש העברי. המודל קבוע, והוא פרשנות רוחנית: לא פסיקה, ולא תחזית אם הקשר יצליח.' : 'Names and birth dates open into sephirot, a first letter and the Hebrew month. The model is fixed, and it is a spiritual reading: not a ruling, and not a forecast of whether the bond will succeed.' }}</p>
-          </header>
+          </div>
           <form (submit)="submitPair($event)" class="form-card s-form" id="kb-form">
             <div class="pair-who">
               <div class="pair-person">
@@ -105,10 +105,10 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
               <span>{{ isHe ? 'רחמים' : 'Balance' }}</span>
               <span>{{ isHe ? 'חסד' : 'Mercy' }}</span>
             </p>
-            <svg viewBox="0 0 300 520" class="kb-tree" role="img" [attr.aria-label]="isHe ? 'עץ החיים' : 'Tree of Life'">
+            <svg viewBox="0 0 300 520" class="kb-tree" role="group" [attr.aria-label]="isHe ? 'עץ החיים' : 'Tree of Life'">
               @if (detail && tab === 'tree') {
                 @for (p of paths; track p.n) {
-                  <g class="tp" [class.on]="pathHot(p.letter)" [class.sel]="p.n === pathN" role="button" tabindex="0" [attr.aria-pressed]="p.n === pathN" [attr.aria-label]="pathLabel(p)" (click)="pickPath(p.n)" (keydown.enter)="pickPath(p.n)">
+                  <g class="tp" [class.on]="pathHot(p.letter)" [class.sel]="p.n === pathN" role="button" tabindex="0" [attr.aria-pressed]="p.n === pathN" [attr.aria-label]="pathLabel(p)" (click)="pickPath(p.n)" (keydown.enter)="pickPath(p.n)" (keydown.space)="$event.preventDefault(); pickPath(p.n)">
                     <line [attr.x1]="at(p.from).x" [attr.y1]="at(p.from).y" [attr.x2]="at(p.to).x" [attr.y2]="at(p.to).y" />
                     <circle class="tp-dot" [attr.cx]="pathPoint(p).x" [attr.cy]="pathPoint(p).y" r="8" />
                     <text class="tp-letter" [attr.x]="pathPoint(p).x" [attr.y]="pathPoint(p).y" dominant-baseline="central">{{ p.letter }}</text>
@@ -122,7 +122,7 @@ type KbKind = 'full' | 'sefirot' | 'letters' | 'outlook' | 'practical';
                 </g>
               }
               @for (s of tree; track s.id) {
-                <g class="ts" [class.life]="isLife(s.id)" [class.sel]="s.id === sel" [class.named]="showRing(s.id)" role="button" tabindex="0" [attr.aria-pressed]="s.id === sel" [attr.aria-label]="s.name[lang.lang()] + ' — ' + s.meaning[lang.lang()]" (click)="open(s.id)" (keydown.enter)="open(s.id)">
+                <g class="ts" [class.life]="isLife(s.id)" [class.sel]="s.id === sel" [class.named]="showRing(s.id)" role="button" tabindex="0" [attr.aria-pressed]="s.id === sel" [attr.aria-label]="s.name[lang.lang()] + ' — ' + s.meaning[lang.lang()]" (click)="open(s.id)" (keydown.enter)="open(s.id)" (keydown.space)="$event.preventDefault(); open(s.id)">
                   <circle class="ts-c" [attr.cx]="s.x" [attr.cy]="s.y" r="28" />
                   @if (showRing(s.id)) {
                     <circle class="ts-ring" [attr.cx]="s.x" [attr.cy]="s.y" r="33" />

@@ -4547,7 +4547,7 @@ app-mob-dock { display: block; position: relative; z-index: 40; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   padding: 4px 2px; border: 0; border-radius: 12px; background: transparent;
   color: #c3b8d4; text-decoration: none; cursor: pointer;
-  font: 650 11.5px/1.15 var(--ion-font-family);
+  font: 650 12.5px/1.15 var(--ion-font-family);
 }
 .mob-tabs a span,
 .mob-more span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5626,3 +5626,28 @@ html[dir="ltr"] .night-veil[data-motif="hd"] span:nth-child(n + 2) { right: calc
 @media (prefers-reduced-motion: reduce) {
   .night-veil span { animation: none; }
 }
+
+/* ---------- נגישות: יעדי מגע של 44px לפחות ומיקוד מקלדת ברור ---------- */
+.brand { min-width: 44px; justify-content: center; }
+.lang-btn { height: 44px; min-width: 44px; }
+.s-tabs button, .link-btn, .kb-more, .btn-solid.sm, .btn-line.sm { min-height: 44px; }
+.sample-link { min-height: 44px; display: flex; align-items: center; justify-content: center; padding-block: 0; }
+.qmark { position: relative; isolation: isolate; width: 44px; height: 44px; border: 0; background: transparent; }
+.qmark::before { content: ''; position: absolute; inset: 7px; z-index: -1; border-radius: 50%; border: 1.5px solid #e4c36a; background: rgba(228, 195, 106, 0.1); }
+.when-btn { width: 44px; height: 44px; }
+.when-box input { padding-block: 12px; margin-block: -12px; }
+ion-input .native-input { min-height: 44px; }
+ion-checkbox { min-height: 44px; display: flex; align-items: center; }
+.birth-record-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* מיקוד מקלדת אחיד: כל כפתור, קישור ורכיב איוניק */
+:where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--astro-moon); outline-offset: 2px; }
+ion-button.ion-focused::part(native) { outline: 2px solid var(--astro-moon); outline-offset: 2px; }
+ion-checkbox.ion-focused { outline: 2px solid var(--astro-moon); outline-offset: 2px; border-radius: 8px; }
+.kb-tree .ts:focus-visible .ts-c { stroke: var(--astro-moon) !important; stroke-width: 4 !important; }
+.kb-tree .tp { outline: none; }
+.kb-tree .tp:focus-visible .tp-dot { stroke: var(--astro-moon); stroke-width: 3; }
+
+/* טארוט: פני הקלף הסגורים מוסתרים לגמרי (גם מקוראי מסך), כך ששם הכפתור תואם לטקסט הנראה */
+.s-daily-card:not(.open) .face.front { visibility: hidden; }
+.s-jump button, .s-jump a, .s-share-wa, .s-share button { min-height: 44px; }

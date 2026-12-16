@@ -13,10 +13,10 @@
     }
 
     @if (view === 'home') {
-      <header class="psy-hero">
+      <div class="psy-hero">
         <h1>{{ t('להכיר את עצמך קצת יותר', 'Get to know yourself a little better') }}</h1>
         <p>{{ t('שלושה מודלים פופולריים שיעזרו להתבונן בדפוסי האישיות, ההעדפות וההתנהגות.', 'Three popular models for looking at patterns of personality, preference and behavior.') }}</p>
-      </header>
+      </div>
       <div class="psy-grid">
         @for (id of tests; track id) {
           <app-test-card [badge]="meta(id)" [title]="title(id)" [text]="blurb(id)" [cta]="t('התחל מבחן', 'Start test')" [moreLabel]="moreLabel(id)" [moreOn]="about === id" (more)="toggleAbout(id)" (open)="open(id)"></app-test-card>
@@ -100,11 +100,11 @@
 
     @if (view === 'q' && test) {
       <article class="psy-panel psy-q" [attr.data-i]="index">
-        <header class="psy-qhead">
+        <div class="psy-qhead">
           <button type="button" class="psy-text" (click)="exit()">{{ t('יציאה', 'Exit') }}</button>
           <strong>{{ title(test) }}</strong>
           <span>{{ t('שאלה', 'Question') }} {{ index + 1 }} {{ t('מתוך', 'of') }} {{ questions.length }}</span>
-        </header>
+        </div>
         <app-progress-bar [value]="progress()" [label]="t('התקדמות', 'Progress')"></app-progress-bar>
         <h1>{{ q().text[lang.lang()] }}</h1>
         <app-answer-scale [legend]="t('סולם תשובות', 'Answer scale')" [options]="options()" [selected]="selected()" (pick)="pick($event)"></app-answer-scale>

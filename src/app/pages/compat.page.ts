@@ -37,14 +37,14 @@ type PairTab = 'map' | 'ways' | 'cast' | 'rite';
         </nav>
 
         @if (tab === 'map') {
-          <header class="s-hero">
+          <div class="s-hero">
             <div class="sky" aria-hidden="true">
               @for (i of stars; track i) { <span class="star" [style.--n]="i"></span> }
             </div>
             <p class="s-kicker">♥ {{ isHe ? 'מפת הגורל הזוגי' : 'The couple’s destiny map' }}</p>
             <h1>{{ isHe ? 'שני אנשים, סיפור אחד' : 'Two people, one story' }}</h1>
             <p class="s-lead">{{ isHe ? 'חמש שיטות נארגות יחד: סינסטרי, מספרים, טארוט, השנה הסינית ומפת אנרגיה. בסוף נשארות שלוש תובנות לשבוע. זו פרשנות רוחנית, לא תחזית שניתן להוכיח.' : 'Five ways woven together: synastry, numbers, tarot, the Chinese year and an energy map. Three insights for the week remain at the end. A spiritual reading, not a forecast that can be proved.' }}</p>
-          </header>
+          </div>
 
           <form (submit)="submit($event)" class="form-card s-form" id="pair-form">
             <p class="s-kicker">✦ {{ isHe ? 'היכרות' : 'A meeting' }}</p>

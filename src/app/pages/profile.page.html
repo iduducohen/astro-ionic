@@ -21,7 +21,7 @@
 
     @if (tab === 'map') {
       <div class="atlas-stage">
-      <header class="s-hero atlas-hero">
+      <div class="s-hero atlas-hero">
         <div class="sky" aria-hidden="true">
           @for (i of stars; track i) {
             <span class="star" [style.--n]="i"></span>
@@ -33,7 +33,7 @@
         <p class="s-lead">{{ txt(sanctuary.lead) }}</p>
         <p class="s-lead">{{ txt(sanctuary.gets) }}</p>
         </div>
-      </header>
+      </div>
         <div class="wheel-side">
         <div class="wheel-box">
         <svg class="wheel" viewBox="0 0 220 220" [attr.aria-label]="lang.lang() === 'he' ? 'גלגל המזלות' : 'Zodiac wheel'">

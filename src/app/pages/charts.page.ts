@@ -20,7 +20,7 @@ const ICONS: Record<Tool, string> = {
   template: `
     <app-screen [title]="lang.text().tabCharts">
       <div class="sanctuary sky-charts">
-      <header class="s-hero">
+      <div class="s-hero">
         <div class="sky" aria-hidden="true">
           @for (i of stars; track i) { <span class="star" [style.--n]="i"></span> }
         </div>
@@ -30,7 +30,7 @@ const ICONS: Record<Tool, string> = {
         <ul class="s-facts">
           @for (fact of page.facts; track fact.en) { <li>{{ fact[lang.lang()] }}</li> }
         </ul>
-      </header>
+      </div>
       @for (group of groups; track group.he) {
         <h2 class="tool-group">{{ lang.lang() === 'he' ? group.he : group.en }}</h2>
         <div class="tool-list" role="list">

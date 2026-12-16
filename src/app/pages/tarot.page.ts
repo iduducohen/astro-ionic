@@ -39,7 +39,7 @@ const DAILY_KEY = 'astro.tarot.daily';
         </nav>
 
         @if (tab === 'read') {
-        <header class="s-hero">
+        <div class="s-hero">
           <div class="sky" aria-hidden="true">
             @for (i of stars; track i) {
               <span class="star" [style.--n]="i"></span>
@@ -56,7 +56,7 @@ const DAILY_KEY = 'astro.tarot.daily';
             <button type="button" (click)="go('tarot-draw')">{{ isHe ? 'לפתיחת קלפים' : 'Open the cards' }}</button>
             <button type="button" class="ghost" (click)="go('tarot-daily')">{{ isHe ? 'קלף היום' : 'Today’s card' }}</button>
           </div>
-        </header>
+        </div>
 
         <section class="s-panel s-daily" id="tarot-daily">
           <div class="s-daily-copy">
@@ -80,7 +80,7 @@ const DAILY_KEY = 'astro.tarot.daily';
             }
           </div>
           <button type="button" class="tcard s-daily-card" [class.open]="dailyOpen" (click)="revealDaily()" [attr.aria-pressed]="dailyOpen" [attr.aria-label]="dailyOpen ? txt(daily.name) : (isHe ? 'פתיחת קלף היום' : 'Open today’s card')">
-            <span class="inner">
+            <span class="inner" aria-hidden="true">
               <span class="face back">✦</span>
               <span class="face front">
                 <img class="card-art" [src]="art(daily.n)" alt="" />
