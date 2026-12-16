@@ -9,6 +9,7 @@ import {
   sunnyOutline, infiniteOutline, timeOutline, peopleOutline, helpCircleOutline, calendarOutline, globeOutline,
   starOutline, pawOutline, calculatorOutline, textOutline, leafOutline, diamondOutline,
   bulbOutline, handLeftOutline, pencilOutline, shareOutline,
+  gridOutline, happyOutline, layersOutline,
 } from 'ionicons/icons';
 
 import { routes } from './app/app.routes';
@@ -19,6 +20,7 @@ addIcons({
   sunnyOutline, infiniteOutline, timeOutline, peopleOutline, helpCircleOutline, calendarOutline, globeOutline,
   starOutline, pawOutline, calculatorOutline, textOutline, leafOutline, diamondOutline,
   bulbOutline, handLeftOutline, pencilOutline, shareOutline,
+  gridOutline, happyOutline, layersOutline,
 });
 
 bootstrapApplication(AppComponent, {

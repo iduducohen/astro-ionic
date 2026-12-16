@@ -1,5 +1,13 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
 import { TabsPage } from './shell/tabs.page';
+
+/** כתובת באותיות גדולות (למשל /ME) מנותבת לאותיות קטנות; כתובת שנשארת לא מוכרת מגיעה לעמוד "לא נמצא". */
+const lowerCaseUrl: CanActivateFn = (_route, state) => {
+  const [, path, rest] = /^([^?#]*)(.*)$/.exec(state.url)!;
+  const lower = path.toLowerCase();
+  return lower === path ? true : inject(Router).parseUrl(lower + rest);
+};
 
 export const routes: Routes = [
   {
@@ -19,6 +27,7 @@ export const routes: Routes = [
       { path: 'hd', loadChildren: () => import('./hd/hd.routes').then((m) => m.HD_ROUTES) },
       { path: 'more', loadComponent: () => import('./pages/more.page').then((m) => m.MorePage) },
       { path: '', redirectTo: 'me', pathMatch: 'full' },
+      { path: '**', canActivate: [lowerCaseUrl], loadComponent: () => import('./pages/not-found.page').then((m) => m.NotFoundPage) },
     ],
   },
 ];

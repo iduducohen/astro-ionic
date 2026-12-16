@@ -63,7 +63,11 @@ interface DayCell { iso: string; n: number; outside: boolean; disabled: boolean 
           [value]="text" (input)="onType($event)" (blur)="onBlur($event)" />
         <button type="button" class="when-btn" [disabled]="disabled()" (click)="toggle($event)"
           [attr.aria-expanded]="open" [attr.aria-label]="kind() === 'date' ? (he() ? 'פתיחת לוח שנה' : 'Open calendar') : (he() ? 'פתיחת בחירת שעה' : 'Open time picker')">
-          <ion-icon [name]="kind() === 'date' ? 'calendar-outline' : 'time-outline'" aria-hidden="true"></ion-icon>
+          @if (kind() === 'date') {
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          } @else {
+            <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+          }
         </button>
       </div>
       @if (invalid) {
