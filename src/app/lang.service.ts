@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { STRINGS, detectLang, dirOf, mirrorLang, urlLang, type Lang, type Strings } from '../core';
+import { STRINGS, detectLang, dirOf, mirrorLang, urlLang, type Strings } from '../core/i18n';
+import type { Lang } from '../core/astro';
 
 @Injectable({ providedIn: 'root' })
 export class LangService {

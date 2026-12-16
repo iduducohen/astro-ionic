@@ -5,7 +5,7 @@ import { LangService } from '../lang.service';
 @Component({
   selector: 'app-intro',
   template: `
-    <header class="pintro">
+    <div class="pintro">
       <h1 class="page-title">{{ heading() }}</h1>
       <p class="page-intro">{{ info().summary[lang.lang()] }}</p>
       <ul class="pintro-facts">
@@ -26,7 +26,7 @@ import { LangService } from '../lang.service';
           }
         </div>
       }
-    </header>
+    </div>
   `,
 })
 export class IntroComponent {

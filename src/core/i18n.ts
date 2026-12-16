@@ -1,7 +1,8 @@
 /**
  * i18n.ts — מחרוזות ממשק לשתי השפות, משותף לאתר ולאפליקציה.
  */
-import { joinAnd, type Lang, type Profile } from './astro';
+import type { Lang, Profile } from './astro';
+import { joinAnd } from './join';
 
 export const LANGS: Lang[] = ['he', 'en'];
 export const dirOf = (lang: Lang): 'rtl' | 'ltr' => (lang === 'he' ? 'rtl' : 'ltr');

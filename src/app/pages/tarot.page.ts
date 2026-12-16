@@ -39,7 +39,7 @@ const DAILY_KEY = 'astro.tarot.daily';
         </nav>
 
         @if (tab === 'read') {
-        <header class="s-hero">
+        <div class="s-hero">
           <div class="sky" aria-hidden="true">
             @for (i of stars; track i) {
               <span class="star" [style.--n]="i"></span>
@@ -56,7 +56,7 @@ const DAILY_KEY = 'astro.tarot.daily';
             <button type="button" (click)="go('tarot-draw')">{{ isHe ? 'לפתיחת קלפים' : 'Open the cards' }}</button>
             <button type="button" class="ghost" (click)="go('tarot-daily')">{{ isHe ? 'קלף היום' : 'Today’s card' }}</button>
           </div>
-        </header>
+        </div>
 
         <section class="s-panel s-daily" id="tarot-daily">
           <div class="s-daily-copy">
@@ -80,10 +80,10 @@ const DAILY_KEY = 'astro.tarot.daily';
             }
           </div>
           <button type="button" class="tcard s-daily-card" [class.open]="dailyOpen" (click)="revealDaily()" [attr.aria-pressed]="dailyOpen" [attr.aria-label]="dailyOpen ? txt(daily.name) : (isHe ? 'פתיחת קלף היום' : 'Open today’s card')">
-            <span class="inner">
+            <span class="inner" aria-hidden="true">
               <span class="face back">✦</span>
               <span class="face front">
-                <img class="card-art" [src]="art(daily.n)" alt="" />
+                <img class="card-art" [src]="art(daily.n)" alt="" loading="lazy" decoding="async" />
                 <span class="plate">{{ txt(daily.name) }}</span>
               </span>
             </span>
@@ -162,12 +162,12 @@ const DAILY_KEY = 'astro.tarot.daily';
               @for (card of cards; track $index; let i = $index) {
                 <div class="slot deal" [style.--d]="i * 0.34 + 's'">
                   <p class="pos">{{ txt(positions()[i].name) }}</p>
-                  <button type="button" class="tcard" [class.open]="open[i]" [class.rev]="card.reversed && open[i]" (click)="flip(i)" [attr.aria-pressed]="open[i]" [attr.aria-label]="open[i] ? txt(card.card.name) : (isHe ? 'הפיכת הקלף' : 'Turn the card')">
+                  <button type="button" class="tcard" [class.open]="open[i]" [class.rev]="card.reversed && open[i]" (click)="flip(i)" [attr.aria-pressed]="open[i]" [attr.aria-label]="open[i] ? (card.reversed ? (isHe ? 'הפוך ' : 'Reversed ') : '') + txt(card.card.name) : (isHe ? 'הפיכת הקלף' : 'Turn the card')">
                     <span class="inner">
                       <span class="face back">✦</span>
                       <span class="face front">
-                        <img class="card-art" [class.upsidedown]="card.reversed" [src]="art(card.card.n)" alt="" />
-                        @if (card.reversed) { <span class="rev-badge">{{ isHe ? 'הפוך' : 'Reversed' }}</span> }
+                        <img class="card-art" [class.upsidedown]="card.reversed" [src]="art(card.card.n)" alt="" decoding="async" />
+                        @if (card.reversed) { <span class="rev-badge">{{ isHe ? 'הפוך' : 'Reversed' }} </span> }
                         <span class="plate">{{ txt(card.card.name) }}</span>
                       </span>
                     </span>
@@ -280,7 +280,7 @@ const DAILY_KEY = 'astro.tarot.daily';
               <button type="button" class="tcard lib-card" [class.open]="library === card.n" (click)="library = library === card.n ? -1 : card.n" [attr.aria-pressed]="library === card.n" [attr.aria-label]="txt(card.name)">
                 <span class="inner">
                   <span class="face pic">
-                    <img class="card-art" [src]="art(card.n)" alt="" />
+                    <img class="card-art" [src]="art(card.n)" alt="" loading="lazy" decoding="async" />
                     <span class="plate">{{ txt(card.name) }}</span>
                   </span>
                   <span class="face mean">
@@ -363,7 +363,7 @@ export class TarotPage implements OnDestroy {
   }
 
   art(n: number): string {
-    return `assets/tarot/${n}.jpg`;
+    return `assets/tarot/${n}.webp`;
   }
 
   setTab(tab: SanctuaryTab): void {

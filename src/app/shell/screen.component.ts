@@ -34,7 +34,7 @@ function motifOf(url: string): string {
         </ion-buttons>
         <ion-title>{{ title() }}</ion-title>
         <ion-buttons slot="end">
-          <ion-button class="lang-btn" (click)="lang.toggle()" [attr.aria-label]="lang.lang() === 'he' ? 'Switch to English' : 'החלפה לעברית'">
+          <ion-button class="lang-btn" (click)="lang.toggle()" [attr.aria-label]="lang.lang() === 'he' ? 'EN — Switch to English' : 'עב — החלפה לעברית'">
             {{ lang.lang() === 'he' ? 'EN' : 'עב' }}
           </ion-button>
         </ion-buttons>

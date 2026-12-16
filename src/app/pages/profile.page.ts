@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
 import { IonButton, IonCheckbox, IonIcon, IonInput, IonNote } from '@ionic/angular';
 import {
   BIRTH_MONTH, COUNTRY_CODES, ELEMENTS, ELEMENT_DESCRIPTIONS, MODALITIES, MODALITY_DESCRIPTIONS, NUMBER_MEANINGS, PLACES,
@@ -25,7 +24,7 @@ type AtlasTab = 'map' | 'gifts' | 'about' | 'faq';
 
 @Component({
   selector: 'app-profile',
-  imports: [ScreenComponent, RouterLink, WhenFieldComponent, IonButton, IonCheckbox, IonInput, IonNote, IonIcon],
+  imports: [ScreenComponent, WhenFieldComponent, IonButton, IonCheckbox, IonInput, IonNote, IonIcon],
   templateUrl: './profile.page.html',
 })
 export class ProfilePage {
@@ -92,6 +91,10 @@ export class ProfilePage {
 
   submit(event: Event): void {
     event.preventDefault();
+    if ((event.target as HTMLElement | null)?.querySelector?.('.when.bad')) {
+      this.error = this.lang.lang() === 'he' ? 'יש שדה תאריך או שעה לא תקין. צריך לתקן אותו או למחוק אותו.' : 'A date or time field is not valid. Fix it or clear it.';
+      return;
+    }
     const input = { name: this.name, birth: this.birth, sunset: this.sunset };
     try {
       const profile = readProfile(this.lang.text(), input.name, input.birth, input.sunset);
