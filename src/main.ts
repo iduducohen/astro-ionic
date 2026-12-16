@@ -1,7 +1,7 @@
 import 'zone.js';
 import { provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules } from '@angular/router';
+import { RouteReuseStrategy, provideRouter, withComponentInputBinding, withPreloading } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -13,6 +13,7 @@ import {
 } from 'ionicons/icons';
 
 import { routes } from './app/app.routes';
+import { SelectivePreload } from './app/preload';
 import { AppComponent } from './app/app.component';
 
 addIcons({
@@ -28,6 +29,6 @@ bootstrapApplication(AppComponent, {
     provideZoneChangeDetection(),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular({ mode: 'ios' }),
-    provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
+    provideRouter(routes, withPreloading(SelectivePreload), withComponentInputBinding()),
   ],
 });

@@ -586,11 +586,8 @@ const COMPAT_SUMMARY: L[] = [
   { he: 'הפכים גמורים. או שזה יתפוצץ, או שזה יעבוד בגדול.', en: 'Total opposites. It will either explode or work brilliantly.' },
 ];
 
-/** "א וב" בעברית (עם מקף לפני מילה שאינה עברית), "A & B" באנגלית */
-export function joinAnd(x: string, y: string, lang: Lang): string {
-  if (lang === 'en') return `${x} & ${y}`;
-  return /^[\u05D0-\u05EA]/.test(y) ? `${x} ו${y}` : `${x} ו־${y}`;
-}
+export { joinAnd } from './join';
+import { joinAnd } from './join';
 
 export function compatibility(a: Profile, b: Profile, lang: Lang = 'he'): CompatResult {
   const and = (x: string, y: string) => joinAnd(x, y, lang);
