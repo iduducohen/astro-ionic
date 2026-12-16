@@ -162,12 +162,12 @@ const DAILY_KEY = 'astro.tarot.daily';
               @for (card of cards; track $index; let i = $index) {
                 <div class="slot deal" [style.--d]="i * 0.34 + 's'">
                   <p class="pos">{{ txt(positions()[i].name) }}</p>
-                  <button type="button" class="tcard" [class.open]="open[i]" [class.rev]="card.reversed && open[i]" (click)="flip(i)" [attr.aria-pressed]="open[i]" [attr.aria-label]="open[i] ? txt(card.card.name) : (isHe ? 'הפיכת הקלף' : 'Turn the card')">
+                  <button type="button" class="tcard" [class.open]="open[i]" [class.rev]="card.reversed && open[i]" (click)="flip(i)" [attr.aria-pressed]="open[i]" [attr.aria-label]="open[i] ? (card.reversed ? (isHe ? 'הפוך ' : 'Reversed ') : '') + txt(card.card.name) : (isHe ? 'הפיכת הקלף' : 'Turn the card')">
                     <span class="inner">
                       <span class="face back">✦</span>
                       <span class="face front">
                         <img class="card-art" [class.upsidedown]="card.reversed" [src]="art(card.card.n)" alt="" />
-                        @if (card.reversed) { <span class="rev-badge">{{ isHe ? 'הפוך' : 'Reversed' }}</span> }
+                        @if (card.reversed) { <span class="rev-badge">{{ isHe ? 'הפוך' : 'Reversed' }} </span> }
                         <span class="plate">{{ txt(card.card.name) }}</span>
                       </span>
                     </span>

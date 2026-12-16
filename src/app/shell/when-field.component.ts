@@ -71,7 +71,7 @@ interface DayCell { iso: string; n: number; outside: boolean; disabled: boolean 
         </button>
       </div>
       @if (invalid) {
-        <p class="when-err">{{ kind() === 'date' ? (he() ? 'תאריך לא תקין. לדוגמה 08/10/1974' : 'Not a valid date. For example 08/10/1974') : (he() ? 'שעה לא תקינה. לדוגמה 14:30' : 'Not a valid time. For example 14:30') }}</p>
+        <p class="when-err">{{ badMsg || (kind() === 'date' ? (he() ? 'תאריך לא תקין. לדוגמה 08/10/1974' : 'Not a valid date. For example 08/10/1974') : (he() ? 'שעה לא תקינה. לדוגמה 14:30' : 'Not a valid time. For example 14:30')) }}</p>
       }
       @if (open && kind() === 'date') {
         <div class="when-pop" [attr.style]="popStyle" (mousedown)="$event.preventDefault()">
@@ -132,6 +132,7 @@ export class WhenFieldComponent {
   text = '';
   open = false;
   invalid = false;
+  badMsg = '';
   year = new Date().getFullYear();
   month = new Date().getMonth();
   popStyle = '';
@@ -199,7 +200,8 @@ export class WhenFieldComponent {
     this.text = raw;
     if (!raw) { this.invalid = false; this.text = ''; this.emit(''); return; }
     const parsed = this.kind() === 'date' ? parseTypedDate(raw) : parseTypedTime(raw);
-    if (!parsed || !this.inRange(parsed)) { this.invalid = true; return; }
+    if (!parsed) { this.invalid = true; this.badMsg = ''; return; }
+    if (!this.inRange(parsed)) { this.invalid = true; this.badMsg = this.rangeMsg(parsed); return; }
     this.invalid = false;
     this.text = this.kind() === 'date' ? formatDate(parsed) : parsed;
     this.emit(parsed);
@@ -300,6 +302,13 @@ export class WhenFieldComponent {
 
   private emit(value: string): void {
     if (value !== this.value()) this.valueChange.emit(value);
+  }
+
+  /** הודעה לתאריך תקין שנמצא מחוץ לטווח (למשל תאריך לידה בעתיד) */
+  private rangeMsg(iso: string): string {
+    const he = this.he();
+    if (this.max() && iso > this.max()) return he ? 'התאריך מאוחר מדי. אפשר לבחור עד ' + formatDate(this.max()) + '.' : 'That date is too late. Choose up to ' + formatDate(this.max()) + '.';
+    return he ? 'התאריך מוקדם מדי. אפשר לבחור מ-' + formatDate(this.min()) + '.' : 'That date is too early. Choose from ' + formatDate(this.min()) + '.';
   }
 
   private inRange(iso: string): boolean {

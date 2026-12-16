@@ -92,6 +92,10 @@ export class ProfilePage {
 
   submit(event: Event): void {
     event.preventDefault();
+    if ((event.target as HTMLElement | null)?.querySelector?.('.when.bad')) {
+      this.error = this.lang.lang() === 'he' ? 'יש שדה תאריך או שעה לא תקין. צריך לתקן אותו או למחוק אותו.' : 'A date or time field is not valid. Fix it or clear it.';
+      return;
+    }
     const input = { name: this.name, birth: this.birth, sunset: this.sunset };
     try {
       const profile = readProfile(this.lang.text(), input.name, input.birth, input.sunset);

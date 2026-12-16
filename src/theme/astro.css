@@ -5651,3 +5651,4 @@ ion-checkbox.ion-focused { outline: 2px solid var(--astro-moon); outline-offset:
 /* טארוט: פני הקלף הסגורים מוסתרים לגמרי (גם מקוראי מסך), כך ששם הכפתור תואם לטקסט הנראה */
 .s-daily-card:not(.open) .face.front { visibility: hidden; }
 .s-jump button, .s-jump a, .s-share-wa, .s-share button { min-height: 44px; }
+#tarot-table .tcard:not(.open) .face.front { visibility: hidden; }

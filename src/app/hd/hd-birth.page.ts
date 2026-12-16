@@ -19,6 +19,7 @@ export class HdBirthPage {
   time = '12:00';
   timeUnknown = false;
   error = '';
+  readonly today = new Date().toISOString().slice(0, 10);
   private filled = false;
 
   constructor() {
@@ -43,6 +44,10 @@ export class HdBirthPage {
 
   async submit(event: Event): Promise<void> {
     event.preventDefault();
+    if ((event.target as HTMLElement | null)?.querySelector?.('.when.bad')) {
+      this.error = this.t('יש שדה תאריך או שעה לא תקין. צריך לתקן אותו.', 'A date or time field is not valid. Please fix it.');
+      return;
+    }
     const issue = birthIssue({ date: this.birth, time: this.time, timeUnknown: this.timeUnknown });
     if (issue === 'date') {
       this.error = this.t('צריך תאריך לידה תקין.', 'Enter a valid birth date.');
@@ -50,6 +55,10 @@ export class HdBirthPage {
     }
     if (issue === 'time') {
       this.error = this.t('צריך שעת לידה תקינה, או לסמן שהשעה לא ידועה.', 'Enter a valid birth time, or mark the time as unknown.');
+      return;
+    }
+    if (this.birth > this.today) {
+      this.error = this.t('תאריך הלידה נמצא בעתיד.', 'The birth date is in the future.');
       return;
     }
     await this.charts.save({

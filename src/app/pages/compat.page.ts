@@ -272,6 +272,10 @@ export class CompatPage {
 
   submit(event: Event): void {
     event.preventDefault();
+    if ((event.target as HTMLElement | null)?.querySelector?.('.when.bad')) {
+      this.error = this.lang.lang() === 'he' ? 'יש שדה תאריך או שעה לא תקין. צריך לתקן אותו או למחוק אותו.' : 'A date or time field is not valid. Fix it or clear it.';
+      return;
+    }
     try {
       const S = this.lang.text();
       const a = readProfile(S, this.aName, this.aBirth);
